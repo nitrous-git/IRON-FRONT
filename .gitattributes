@@ -1,0 +1,6 @@
+* text=auto eol=lf
+"IRON FRONT.html" -text -diff
+*.glb binary
+*.blend binary
+*.png binary
+*.jpg binary

@@ -1,0 +1,13 @@
+node_modules/
+dist/
+captures/
+IRON FRONT - Project.zip
+*.blend[0-9]*
+__pycache__/
+.playwright/
+.playwright-cli/
+.env
+.env.*
+*.log
+Thumbs.db
+.DS_Store

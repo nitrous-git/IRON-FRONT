@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#0a0d10">
+  <title>IRON FRONT — Astra</title>
+  <link rel="icon" type="image/svg+xml" href="./astra.svg">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body data-mode="boot">
+  <canvas id="screen" aria-label="Iron Front 3D viewport"></canvas>
+  <canvas id="telemetry" aria-hidden="true"></canvas>
+  <div id="shade"></div>
+  <div id="loader"><div class="brand"><img src="./astra.svg" alt="">ASTRA</div>
+    <div class="load"><i></i></div><span id="stage">Initializing systems</span></div>
+  <div id="home">
+    <header class="brand"><img src="./astra.svg" alt="">ASTRA</header>
+    <div id="utilities">
+      <button aria-label="Toggle sound" title="Toggle sound (M)" data-do="mute"><svg><use href="#sound"/></svg></button>
+      <button aria-label="Toggle fullscreen" title="Fullscreen (F)" data-do="fullscreen"><svg><use href="#expand"/></svg></button>
+    </div>
+    <main>
+      <h1 aria-label="Iron Front"><canvas id="wordmark" width="1800" height="1060"></canvas></h1>
+      <nav>
+        <button class="deploy" data-do="deploy">Deploy<svg><use href="#double"/></svg></button>
+        <button class="link" data-do="controls"><svg><use href="#keys"/></svg>Controls</button>
+        <button class="link" data-do="settings"><svg><use href="#gear"/></svg>Settings</button>
+      </nav>
+    </main>
+    <footer class="status"><i></i>System online <b></b> <span>V.1.0.0</span></footer>
+    <button class="inspect" data-do="inspect"><svg><use href="#cube"/></svg>Inspect mech <kbd>V</kbd></button>
+  </div>
+  <div id="viewer">
+    <div class="mechname"><small><em></em>VX-07</small><h2>Vanguard</h2><div class="spec">Heavy assault frame</div></div>
+    <div id="paint">
+      <div class="spec">Paint &nbsp; / &nbsp; <b id="colorName">Vermilion</b></div>
+      <div role="group" aria-label="Armor finish" id="finishes">
+        <button data-do="paint" title="Vermilion" style="--color:#e14219"></button>
+        <button data-do="paint" title="Porcelain" style="--color:#e3e2d8"></button>
+        <button data-do="paint" title="Cobalt" style="--color:#386ecf"></button>
+        <button data-do="paint" title="Canary" style="--color:#f6b628"></button>
+        <button data-do="paint" title="Juniper" style="--color:#419281"></button>
+        <button data-do="paint" title="Gunmetal" style="--color:#424854"></button>
+      </div>
+    </div>
+    <div class="specs">
+      <span>Primary</span>Rotary cannon
+      <span>Secondary</span>Swarm missiles
+      <span>Propulsion</span>Twin vector jets
+    </div>
+    <div class="howto"><svg><use href="#rotate"/></svg>Drag to orbit <b></b> Scroll to zoom</div>
+    <button data-do="back" class="back"><kbd>ESC</kbd>Back</button>
+  </div>
+  <div id="cine">
+    <div id="location"><small><em></em>Operation &nbsp; / &nbsp; 01</small><h2>Black Foundry</h2><p>Break through the defense grid. Destroy Cerberus.</p></div>
+    <button data-do="skip" class="skip"><kbd>Space</kbd>Skip</button>
+  </div>
+  <div id="combat">
+    <div id="hostile">
+      <small><em></em>Heavy signature &nbsp; / &nbsp; ARK-IX</small>
+      <h2>Cerberus</h2>
+    </div>
+    <div id="objective"><small><em></em><span id="wave">01 / 03</span></small><div id="goal"></div></div>
+    <div id="notice"></div>
+    <div id="boss"><div><span>ARK-IX &nbsp; / &nbsp; Cerberus</span><span id="phase"></span></div><div class="track"><div id="bossbar"></div></div></div>
+    <div id="vitals">
+      <div class="stat"><strong id="hp">1000</strong> <small>Armor</small></div>
+      <div class="track"><div id="armor"></div></div>
+      <div class="track"><div id="energy"></div></div>
+      <div class="enlabel"><span>EN</span><span id="boost"></span></div>
+    </div>
+    <div id="arsenal">
+      <div><kbd>LMB</kbd><label>Rotary cannon</label><span id="temperature"></span></div>
+      <div class="track"><div id="heat"></div></div>
+      <div><kbd>RMB</kbd><label>Missiles</label><span id="rearm"></span></div>
+      <div class="track"><div id="missiles"></div></div>
+    </div>
+    <div id="tips"><kbd>WASD</kbd> Move <kbd>Shift</kbd> Dash <kbd>Space</kbd> Fly <kbd>Q</kbd> Lock</div>
+    <div id="alert"></div>
+  </div>
+  <div id="result">
+    <small><em></em>Black foundry &nbsp; / &nbsp; After action</small>
+    <h2 id="outcome"></h2>
+    <div id="summary"></div>
+    <button class="deploy" data-do="retry">Redeploy<svg><use href="#double"/></svg></button>
+    <button class="link" data-do="home">Main menu</button>
+  </div>
+  <div id="overlay" hidden>
+    <section id="pause" hidden>
+      <small><em></em>Black foundry</small><h2>Paused</h2>
+      <button class="deploy" data-do="resume">Resume<svg><use href="#double"/></svg></button>
+      <button class="link" data-do="controls">Controls</button><button class="link" data-do="settings">Settings</button>
+      <button class="link" data-do="retry">Restart mission</button><button class="link" data-do="home">Main menu</button>
+    </section>
+    <section id="controls" hidden>
+      <small><em></em>VX-07 &nbsp; / &nbsp; Pilot guide</small><h2>Controls</h2>
+      <dl>
+        <dt>Move</dt><dd>W A S D</dd><dt>Precision walk</dt><dd>Hold C</dd>
+        <dt>Quick boost</dt><dd>Shift</dd><dt>Jump / Sustain flight</dt><dd>Space / Hold</dd>
+        <dt>Aim</dt><dd>Mouse</dd><dt>Rotary cannon</dt><dd>Left mouse</dd>
+        <dt>Missile salvo</dt><dd>Right mouse</dd><dt>Target lock</dt><dd>Q</dd>
+        <dt>Cycle target</dt><dd>E / Wheel</dd><dt>Pause</dt><dd>Esc / P</dd>
+      </dl>
+      <button data-do="back" class="back"><kbd>Esc</kbd>Back</button>
+    </section>
+    <section id="settings" hidden>
+      <small><em></em>System</small><h2>Settings</h2>
+      <label>Master volume <span id="volValue"></span><input id="volume" type="range" min="0" max="100"></label>
+      <label>Mouse sensitivity <span id="senValue"></span><input id="sensitivity" type="range" min="20" max="200" step="5"></label>
+      <label>Render scale <span id="scaleValue"></span><input id="resolution" type="range" min="50" max="125" step="5"></label>
+      <label>Camera shake <input id="shake" type="checkbox"></label>
+      <label>Performance stats <input id="stats" type="checkbox"></label>
+      <button data-do="back" class="back"><kbd>Esc</kbd>Back</button>
+    </section>
+  </div>
+  <pre id="diagnostics" hidden></pre>
+  <svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM15.5 8.5q3.6 3.5 0 7M18.5 5.5q6.4 6.5 0 13"/></symbol>
+    <symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></symbol>
+    <symbol id="double" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M1 4h5.5l6 8-6 8H1l6-8zm9 0h5.5l6 8-6 8H10l6-8z"/></symbol>
+    <symbol id="keys" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="1.5"/><path d="M4 9h2m2 0h2m2 0h2m2 0h4M4 12h3m2 0h2m2 0h2m2 0h3m-12 3h8"/></symbol>
+    <symbol id="cube" viewBox="0 0 24 24"><path d="M12 1.5 22 7v10l-10 5.5L2 17V7ZM2 7l10 5.4L22 7M12 12.4v10"/></symbol>
+    <symbol id="gear" viewBox="0 0 24 24"><path d="M10 2h4l.6 2.7 2.2 1.2 2.7-.8 2.1 3.7-2.1 2.1v2.3l2.1 2-2.1 3.7-2.7-.8-2.2 1.3L14 22h-4l-.6-2.6-2.2-1.3-2.7.8-2.1-3.7 2.1-2v-2.3L2.4 8.8l2.1-3.7 2.7.8 2.2-1.2Z"/><circle cx="12" cy="12" r="3.4"/></symbol>
+    <symbol id="rotate" viewBox="0 0 24 24"><path d="M9 18H6C0 17 0 8 12 8S25 17 15 18m-1-4-4 4 4 4"/></symbol>
+  </svg>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
